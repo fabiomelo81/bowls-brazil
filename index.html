@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bowls Brasil — Lawn Bowls no Brasil</title>
+<style>
+  :root {
+    --green-dark: #0b3d1f;
+    --green: #1f7a3a;
+    --green-light: #2fa055;
+    --grass: #4caf50;
+    --gold: #d4a017;
+    --gold-light: #f4c430;
+    --cream: #f7f4ec;
+    --white: #ffffff;
+    --ink: #14241a;
+    --muted: #5b6a60;
+    --shadow: 0 10px 30px rgba(11, 61, 31, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(11, 61, 31, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-ball {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold) 60%, #8a6810);
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  .logo-ball::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 30%;
+    width: 25%; height: 25%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    filter: blur(2px);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .lang-toggle {
+    background: var(--gold);
+    color: var(--green-dark);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .lang-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(212, 160, 23, 0.4);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 6rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, var(--green-light) 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(212, 160, 23, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(76, 175, 80, 0.2) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212, 160, 23, 0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .accent { color: var(--gold-light); }
+
+  .hero p {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    opacity: 0.95;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-dark);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 160, 23, 0.4);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .btn-secondary:hover {
+    background: var(--white);
+    color: var(--green-dark);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+    opacity: 0.85;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--green-dark);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ===== HISTORY ===== */
+  .history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .history-text p {
+    margin-bottom: 1rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+  .history-visual {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    border-radius: 24px;
+    padding: 3rem;
+    color: var(--white);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .history-visual::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.3), transparent 70%);
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--gold);
+  }
+  .timeline-item {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 4px;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.25);
+  }
+  .timeline-year {
+    font-weight: 900;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+  }
+  .timeline-text {
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  /* ===== RULES ===== */
+  .rules-section {
+    background: var(--white);
+    margin: 0;
+    max-width: none;
+    padding: 5rem 2rem;
+  }
+  .rules-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .rule-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem;
+    border-left: 5px solid var(--gold);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .rule-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+  }
+  .rule-icon {
+    width: 50px; height: 50px;
+    background: var(--green-dark);
+    color: var(--gold-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  .rule-card h3 {
+    color: var(--green-dark);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .rule-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ===== CLUBS ===== */
+  .clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .club-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+  }
+  .club-card:hover {
+    transform: translateY(-8px);
+  }
+  .club-banner {
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+  }
+  .club-banner.sp { background: linear-gradient(135deg, #1f7a3a, #2fa055); }
+  .club-banner.rj-paissandu { background: linear-gradient(135deg, #0b3d1f, #1f7a3a); }
+  .club-banner.rj-barra { background: linear-gradient(135deg, #4caf50, #d4a017); }
+
+  .club-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.07) 20px, rgba(255,255,255,0.07) 22px);
+  }
+  .club-state {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.95);
+    color: var(--green-dark);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+  .club-content {
+    padding: 1.75rem;
+  }
+  .club-content h3 {
+    color: var(--green-dark);
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+  .club-content p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .club-location {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* ===== HOW TO START ===== */
+  .start-section {
+    background: linear-gradient(180deg, var(--cream) 0%, #ecf3ed 100%);
+    margin: 0;
+    max-width: none;
+    padding: 5rem 2rem;
+  }
+  .start-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  .step-number {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px; height: 50px;
+    background: var(--gold);
+    color: var(--green-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 12px rgba(212,160,23,0.3);
+  }
+  .step-card h3 {
+    color: var(--green-dark);
+    margin: 1rem 0 0.5rem;
+    font-size: 1.15rem;
+  }
+  .step-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ===== COMPETITIONS ===== */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .comp-card {
+    background: var(--green-dark);
+    color: var(--white);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .comp-card.gold-card {
+    background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%);
+    color: var(--green-dark);
+  }
+  .comp-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+  .comp-card p {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0.75rem;
+  }
+  .comp-card::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    background: var(--green-dark);
+    color: var(--white);
+    margin: 0;
+    max-width: none;
+    padding: 5rem 2rem;
+  }
+  .gallery-section .section-tag { color: var(--gold-light); }
+  .gallery-section .section-title { color: var(--white); }
+  .gallery-section .section-subtitle { color: rgba(255,255,255,0.8); }
+
+  .gallery-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+
+  .gallery-item svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.75));
+    color: var(--white);
+    padding: 2rem 1.5rem 1.25rem;
+    font-weight: 600;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    background: var(--white);
+    margin: 0;
+    max-width: none;
+    padding: 5rem 2rem;
+  }
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .contact-card {
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 20px;
+    border-top: 4px solid var(--gold);
+    transition: transform 0.3s;
+  }
+  .contact-card:hover { transform: translateY(-5px); }
+  .contact-card h4 {
+    color: var(--green-dark);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+  .contact-card p, .contact-card a {
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .contact-card a:hover { color: var(--green); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.9rem;
+  }
+  footer .logo {
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  footer p { margin-bottom: 0.5rem; }
+  footer .disclaimer {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    max-width: 700px;
+    margin: 1rem auto 0;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed;
+      top: 70px;
+      left: 0; right: 0;
+      background: var(--green-dark);
+      flex-direction: column;
+      padding: 2rem;
+      gap: 1.5rem;
+      transform: translateY(-150%);
+      transition: transform 0.3s;
+    }
+    .nav-links.active { transform: translateY(0); }
+    .history-grid, .comp-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-stats { gap: 1.5rem; }
+    .stat-number { font-size: 2rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .rules-section, .start-section, .gallery-section, .contact-section { padding: 3.5rem 1.25rem; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    animation: fadeUp 0.8s forwards;
+  }
+  .reveal.delay-1 { animation-delay: 0.15s; }
+  .reveal.delay-2 { animation-delay: 0.3s; }
+  .reveal.delay-3 { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">
+    <div class="logo-ball"></div>
+    <span>Bowls Brasil</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#historia" data-pt="História" data-en="History">História</a></li>
+    <li><a href="#regras" data-pt="Regras" data-en="Rules">Regras</a></li>
+    <li><a href="#clubes" data-pt="Clubes" data-en="Clubs">Clubes</a></li>
+    <li><a href="#comecar" data-pt="Como Começar" data-en="Get Started">Como Começar</a></li>
+    <li><a href="#competicoes" data-pt="Competições" data-en="Competitions">Competições</a></li>
+    <li><a href="#galeria" data-pt="Galeria" data-en="Gallery">Galeria</a></li>
+    <li><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a></li>
+    <li><button class="lang-toggle" id="langToggle">EN</button></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <span class="hero-badge reveal" data-pt="ESPORTE TRADICIONAL BRITÂNICO" data-en="TRADITIONAL BRITISH SPORT">ESPORTE TRADICIONAL BRITÂNICO</span>
+    <h1 class="reveal delay-1">
+      <span data-pt="O esporte do" data-en="The sport of">O esporte do</span>
+      <span class="accent" data-pt="Lawn Bowls" data-en="Lawn Bowls">Lawn Bowls</span><br>
+      <span data-pt="no Brasil" data-en="in Brazil">no Brasil</span>
+    </h1>
+    <p class="reveal delay-2" data-pt="Descubra o bowls — o tradicional esporte de bolas em gramado de origem britânica, jogado no Brasil há mais de um século por entusiastas em São Paulo e no Rio de Janeiro." data-en="Discover bowls — the traditional British lawn sport played in Brazil for over a century by enthusiasts in São Paulo and Rio de Janeiro.">
+      Descubra o bowls — o tradicional esporte de bolas em gramado de origem britânica, jogado no Brasil há mais de um século por entusiastas em São Paulo e no Rio de Janeiro.
+    </p>
+    <div class="hero-cta reveal delay-3">
+      <a href="#comecar" class="btn btn-primary" data-pt="Como Começar" data-en="Get Started">Como Começar</a>
+      <a href="#clubes" class="btn btn-secondary" data-pt="Encontrar um Clube" data-en="Find a Club">Encontrar um Clube</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label" data-pt="Clubes no Brasil" data-en="Brazilian Clubs">Clubes no Brasil</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">150+</div>
+        <div class="stat-label" data-pt="Anos de história" data-en="Years of history">Anos de história</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label" data-pt="Estados ativos" data-en="Active states">Estados ativos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1976</div>
+        <div class="stat-label" data-pt="1ª medalha paralímpica" data-en="1st Paralympic medal">1ª medalha paralímpica</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTÓRIA ===== -->
+<section id="historia">
+  <div class="section-header">
+    <span class="section-tag" data-pt="Origens" data-en="Origins">Origens</span>
+    <h2 class="section-title" data-pt="A história do bowls no Brasil" data-en="The history of bowls in Brazil">A história do bowls no Brasil</h2>
+    <p class="section-subtitle" data-pt="Trazido pelos imigrantes britânicos no século XIX, o lawn bowls encontrou no Brasil clubes que preservam essa tradição esportiva centenária." data-en="Brought by British immigrants in the 19th century, lawn bowls found in Brazil clubs that preserve this centuries-old sporting tradition.">
+      Trazido pelos imigrantes britânicos no século XIX, o lawn bowls encontrou no Brasil clubes que preservam essa tradição esportiva centenária.
+    </p>
+  </div>
+
+  <div class="history-grid">
+    <div class="history-text">
+      <p data-pt="O <strong>lawn bowls</strong> (ou simplesmente <strong>bowls</strong>) é um dos esportes mais antigos do mundo, com registros de prática desde o século XIII na Inglaterra. Trata-se de um jogo de precisão no qual os jogadores rolam bolas levemente assimétricas — chamadas <em>bowls</em> ou <em>woods</em> — em direção a uma bola alvo branca menor, conhecida como <em>jack</em>." data-en="<strong>Lawn bowls</strong> (or simply <strong>bowls</strong>) is one of the oldest sports in the world, with records of play dating back to the 13th century in England. It is a precision game in which players roll slightly asymmetrical balls — called <em>bowls</em> or <em>woods</em> — toward a smaller white target ball known as the <em>jack</em>.">
+        O <strong>lawn bowls</strong> (ou simplesmente <strong>bowls</strong>) é um dos esportes mais antigos do mundo, com registros de prática desde o século XIII na Inglaterra. Trata-se de um jogo de precisão no qual os jogadores rolam bolas levemente assimétricas — chamadas <em>bowls</em> ou <em>woods</em> — em direção a uma bola alvo branca menor, conhecida como <em>jack</em>.
+      </p>
+      <p data-pt="No Brasil, o esporte foi introduzido por <strong>imigrantes britânicos</strong> que se estabeleceram nas grandes cidades a partir do final do século XIX. O São Paulo Athletic Club, fundado em 1888 por ingleses, e o Paissandu Athletic Club no Rio de Janeiro tornaram-se as principais sedes do bowls no país, mantendo gramados oficiais e tradições importadas diretamente da matriz inglesa." data-en="In Brazil, the sport was introduced by <strong>British immigrants</strong> who settled in major cities from the late 19th century onwards. São Paulo Athletic Club, founded in 1888 by Englishmen, and Paissandu Athletic Club in Rio de Janeiro became the main bowls venues in the country, maintaining official greens and traditions imported directly from England.">
+        No Brasil, o esporte foi introduzido por <strong>imigrantes britânicos</strong> que se estabeleceram nas grandes cidades a partir do final do século XIX. O São Paulo Athletic Club, fundado em 1888 por ingleses, e o Paissandu Athletic Club no Rio de Janeiro tornaram-se as principais sedes do bowls no país, mantendo gramados oficiais e tradições importadas diretamente da matriz inglesa.
+      </p>
+      <p data-pt="Embora a modalidade adaptada (hoje chamada bocha paralímpica) tenha derivado historicamente do bowls — rendendo ao Brasil sua <strong>primeira medalha paralímpica nos Jogos de Toronto 1976</strong>, conquistada por Róbson Sampaio de Almeida e Luiz Carlos &ldquo;Curtinho&rdquo; —, o lawn bowls tradicional continua sendo praticado por uma comunidade dedicada de associados em clubes históricos." data-en="Although the adapted modality (today known as Paralympic boccia) historically derives from bowls — earning Brazil its <strong>first Paralympic medal at the Toronto 1976 Games</strong>, won by Róbson Sampaio de Almeida and Luiz Carlos &ldquo;Curtinho&rdquo; — traditional lawn bowls continues to be practiced by a dedicated community of members at historic clubs.">
+        Embora a modalidade adaptada (hoje chamada bocha paralímpica) tenha derivado historicamente do bowls — rendendo ao Brasil sua <strong>primeira medalha paralímpica nos Jogos de Toronto 1976</strong>, conquistada por Róbson Sampaio de Almeida e Luiz Carlos &ldquo;Curtinho&rdquo; —, o lawn bowls tradicional continua sendo praticado por uma comunidade dedicada de associados em clubes históricos.
+      </p>
+    </div>
+
+    <div class="history-visual">
+      <h3 style="margin-bottom:1.5rem; font-size:1.4rem;" data-pt="Linha do Tempo" data-en="Timeline">Linha do Tempo</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Séc. XIII</div>
+          <div class="timeline-text" data-pt="Primeiros registros do bowls na Inglaterra medieval." data-en="First records of bowls in medieval England.">Primeiros registros do bowls na Inglaterra medieval.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1872</div>
+          <div class="timeline-text" data-pt="Estabelecimento de clubes britânicos no Brasil que viriam a abrigar a prática do bowls." data-en="British clubs are established in Brazil, later hosting bowls activity.">Estabelecimento de clubes britânicos no Brasil que viriam a abrigar a prática do bowls.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1888</div>
+          <div class="timeline-text" data-pt="Fundação do São Paulo Athletic Club, futura referência do bowls em São Paulo." data-en="Founding of São Paulo Athletic Club, future bowls reference in São Paulo.">Fundação do São Paulo Athletic Club, futura referência do bowls em São Paulo.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1976</div>
+          <div class="timeline-text" data-pt="Brasil conquista sua primeira medalha paralímpica no lawn bowls (modalidade adaptada) em Toronto." data-en="Brazil wins its first Paralympic medal in lawn bowls (adapted) at Toronto.">Brasil conquista sua primeira medalha paralímpica no lawn bowls (modalidade adaptada) em Toronto.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year" data-pt="Hoje" data-en="Today">Hoje</div>
+          <div class="timeline-text" data-pt="Comunidade ativa em SP e RJ mantém viva a tradição britânica do bowls." data-en="An active community in São Paulo and Rio keeps the British bowls tradition alive.">Comunidade ativa em SP e RJ mantém viva a tradição britânica do bowls.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGRAS ===== -->
+<div class="rules-section" id="regras">
+  <div class="rules-inner">
+    <div class="section-header">
+      <span class="section-tag" data-pt="Como Jogar" data-en="How to Play">Como Jogar</span>
+      <h2 class="section-title" data-pt="Regras essenciais do bowls" data-en="Essential rules of bowls">Regras essenciais do bowls</h2>
+      <p class="section-subtitle" data-pt="Um jogo simples de aprender, mas que exige toda uma vida para dominar." data-en="A game easy to learn, but takes a lifetime to master.">
+        Um jogo simples de aprender, mas que exige toda uma vida para dominar.
+      </p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-icon">●</div>
+        <h3 data-pt="O Objetivo" data-en="The Objective">O Objetivo</h3>
+        <p data-pt="Rolar suas bowls (bolas) o mais próximo possível do jack — a pequena bola branca alvo lançada no início de cada end (rodada)." data-en="Roll your bowls (balls) as close as possible to the jack — the small white target ball delivered at the start of each end (round).">Rolar suas bowls (bolas) o mais próximo possível do jack — a pequena bola branca alvo lançada no início de cada end (rodada).</p>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">⚖</div>
+        <h3 data-pt="As Bolas" data-en="The Bowls">As Bolas</h3>
+        <p data-pt="As bowls não são esféricas perfeitas: têm um lado mais pesado (bias) que faz a bola curvar enquanto rola. Aprender essa curva é a essência do jogo." data-en="Bowls are not perfectly spherical: they have a heavier side (bias) that makes the ball curve as it rolls. Learning that curve is the essence of the game.">As bowls não são esféricas perfeitas: têm um lado mais pesado (bias) que faz a bola curvar enquanto rola. Aprender essa curva é a essência do jogo.</p>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">▦</div>
+        <h3 data-pt="O Campo" data-en="The Green">O Campo</h3>
+        <p data-pt="Jogado em um gramado plano e cuidadosamente cortado (green), dividido em pistas (rinks) de aproximadamente 5,5 m de largura por 37 m de comprimento." data-en="Played on a flat, carefully mown lawn (green), divided into lanes (rinks) approximately 5.5 m wide by 37 m long.">Jogado em um gramado plano e cuidadosamente cortado (green), dividido em pistas (rinks) de aproximadamente 5,5 m de largura por 37 m de comprimento.</p>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">👥</div>
+        <h3 data-pt="Formatos" data-en="Formats">Formatos</h3>
+        <p data-pt="Pode ser jogado em singles (1x1), pairs (2x2), triples (3x3) ou fours (4x4). Cada jogador tem entre 2 e 4 bowls por rodada." data-en="Played as singles (1v1), pairs (2v2), triples (3v3) or fours (4v4). Each player has 2 to 4 bowls per round.">Pode ser jogado em singles (1x1), pairs (2x2), triples (3x3) ou fours (4x4). Cada jogador tem entre 2 e 4 bowls por rodada.</p>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">+</div>
+        <h3 data-pt="Pontuação" data-en="Scoring">Pontuação</h3>
+        <p data-pt="Ao final de cada end, conta-se quantas bowls de uma equipe estão mais próximas do jack do que a mais próxima da equipe adversária. Cada uma vale 1 ponto." data-en="At the end of each end, count how many bowls from one team are closer to the jack than the opposing team's closest bowl. Each one is worth 1 point.">Ao final de cada end, conta-se quantas bowls de uma equipe estão mais próximas do jack do que a mais próxima da equipe adversária. Cada uma vale 1 ponto.</p>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">⚑</div>
+        <h3 data-pt="Etiqueta" data-en="Etiquette">Etiqueta</h3>
+        <p data-pt="Tradicionalmente jogado de branco, o bowls preza pela cortesia: silêncio durante os lançamentos, cumprimentos no início e fim, e respeito ao adversário." data-en="Traditionally played in white attire, bowls values courtesy: silence during deliveries, greetings at start and finish, and respect for opponents.">Tradicionalmente jogado de branco, o bowls preza pela cortesia: silêncio durante os lançamentos, cumprimentos no início e fim, e respeito ao adversário.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CLUBES ===== -->
+<section id="clubes">
+  <div class="section-header">
+    <span class="section-tag" data-pt="Onde Praticar" data-en="Where to Play">Onde Praticar</span>
+    <h2 class="section-title" data-pt="Clubes de bowls no Brasil" data-en="Bowls clubs in Brazil">Clubes de bowls no Brasil</h2>
+    <p class="section-subtitle" data-pt="Atualmente existem três locais conhecidos com gramados oficiais para a prática do lawn bowls no Brasil." data-en="There are currently three known venues with official greens for lawn bowls practice in Brazil.">
+      Atualmente existem três locais conhecidos com gramados oficiais para a prática do lawn bowls no Brasil.
+    </p>
+  </div>
+
+  <div class="clubs-grid">
+    <div class="club-card">
+      <div class="club-banner sp">
+        <span class="club-state">SP</span>
+      </div>
+      <div class="club-content">
+        <h3>São Paulo Athletic Club</h3>
+        <p data-pt="Fundado em 1888 por colonos britânicos, o SPAC mantém um dos gramados de bowls mais tradicionais da América do Sul, no bairro de Santo Amaro." data-en="Founded in 1888 by British settlers, SPAC maintains one of the most traditional bowls greens in South America, in the Santo Amaro neighborhood.">
+          Fundado em 1888 por colonos britânicos, o SPAC mantém um dos gramados de bowls mais tradicionais da América do Sul, no bairro de Santo Amaro.
+        </p>
+        <div class="club-location">📍 São Paulo, SP</div>
+      </div>
+    </div>
+
+    <div class="club-card">
+      <div class="club-banner rj-paissandu">
+        <span class="club-state">RJ</span>
+      </div>
+      <div class="club-content">
+        <h3>Paissandu Athletic Club</h3>
+        <p data-pt="Tradicional clube anglo-brasileiro fundado em 1875 no Rio de Janeiro. Mantém um green dedicado à prática do bowls e preserva costumes britânicos." data-en="Traditional Anglo-Brazilian club founded in 1875 in Rio de Janeiro. Maintains a green dedicated to bowls practice and preserves British customs.">
+          Tradicional clube anglo-brasileiro fundado em 1875 no Rio de Janeiro. Mantém um green dedicado à prática do bowls e preserva costumes britânicos.
+        </p>
+        <div class="club-location">📍 Rio de Janeiro, RJ</div>
+      </div>
+    </div>
+
+    <div class="club-card">
+      <div class="club-banner rj-barra">
+        <span class="club-state">RJ</span>
+      </div>
+      <div class="club-content">
+        <h3>Barra Bali Bowls Club</h3>
+        <p data-pt="Clube de bowls localizado na Barra da Tijuca, com uma comunidade engajada que pratica o esporte regularmente em ambiente recreativo e competitivo." data-en="Bowls club located in Barra da Tijuca, with an engaged community that plays the sport regularly in both recreational and competitive environments.">
+          Clube de bowls localizado na Barra da Tijuca, com uma comunidade engajada que pratica o esporte regularmente em ambiente recreativo e competitivo.
+        </p>
+        <div class="club-location">📍 Rio de Janeiro, RJ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO COMEÇAR ===== -->
+<div class="start-section" id="comecar">
+  <div class="start-inner">
+    <div class="section-header">
+      <span class="section-tag" data-pt="Para Iniciantes" data-en="For Beginners">Para Iniciantes</span>
+      <h2 class="section-title" data-pt="Como começar a jogar bowls" data-en="How to start playing bowls">Como começar a jogar bowls</h2>
+      <p class="section-subtitle" data-pt="Um esporte acessível, de baixo impacto e que pode ser praticado em qualquer idade — perfeito tanto para iniciantes quanto para veteranos." data-en="An accessible, low-impact sport that can be practiced at any age — perfect for beginners and veterans alike.">
+        Um esporte acessível, de baixo impacto e que pode ser praticado em qualquer idade — perfeito tanto para iniciantes quanto para veteranos.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3 data-pt="Visite um clube" data-en="Visit a club">Visite um clube</h3>
+        <p data-pt="Entre em contato com um dos clubes listados e marque uma visita. Muitos oferecem dias abertos para experimentar o esporte." data-en="Contact one of the listed clubs and schedule a visit. Many offer open days to try out the sport.">Entre em contato com um dos clubes listados e marque uma visita. Muitos oferecem dias abertos para experimentar o esporte.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3 data-pt="Aprenda o básico" data-en="Learn the basics">Aprenda o básico</h3>
+        <p data-pt="Os clubes geralmente oferecem aulas introdutórias com instrutores experientes que ensinam a postura, o lançamento e a leitura do gramado." data-en="Clubs usually offer introductory lessons with experienced instructors who teach stance, delivery and reading the green.">Os clubes geralmente oferecem aulas introdutórias com instrutores experientes que ensinam a postura, o lançamento e a leitura do gramado.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3 data-pt="Equipamento" data-en="Equipment">Equipamento</h3>
+        <p data-pt="Inicialmente não é preciso comprar nada — os clubes emprestam bowls. Use roupas brancas ou neutras e calçado de sola plana e macia." data-en="No need to buy anything at first — clubs lend bowls. Wear white or neutral clothing and flat, soft-soled shoes.">Inicialmente não é preciso comprar nada — os clubes emprestam bowls. Use roupas brancas ou neutras e calçado de sola plana e macia.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3 data-pt="Jogue regularmente" data-en="Play regularly">Jogue regularmente</h3>
+        <p data-pt="A consistência é a chave. Participe de jogos amistosos, torneios internos e, com o tempo, das competições nacionais e internacionais." data-en="Consistency is key. Take part in friendly matches, internal tournaments and, in time, national and international competitions.">A consistência é a chave. Participe de jogos amistosos, torneios internos e, com o tempo, das competições nacionais e internacionais.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPETIÇÕES ===== -->
+<section id="competicoes">
+  <div class="section-header">
+    <span class="section-tag" data-pt="Cenário Competitivo" data-en="Competitive Scene">Cenário Competitivo</span>
+    <h2 class="section-title" data-pt="Competições e eventos" data-en="Competitions and events">Competições e eventos</h2>
+    <p class="section-subtitle" data-pt="O bowls brasileiro mantém calendário de torneios entre clubes e estabelece pontes com a comunidade internacional do esporte." data-en="Brazilian bowls maintains a calendar of inter-club tournaments and builds bridges with the international community.">
+      O bowls brasileiro mantém calendário de torneios entre clubes e estabelece pontes com a comunidade internacional do esporte.
+    </p>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <h3 data-pt="Torneios entre clubes" data-en="Inter-club tournaments">Torneios entre clubes</h3>
+      <p data-pt="Disputas regulares entre os clubes do Rio de Janeiro e São Paulo, em formatos de singles, pairs, triples e fours, reúnem associados ao longo do ano em finais de semana de confraternização e competição." data-en="Regular contests between clubs in Rio de Janeiro and São Paulo, in singles, pairs, triples and fours formats, bring members together throughout the year for weekends of camaraderie and competition.">
+        Disputas regulares entre os clubes do Rio de Janeiro e São Paulo, em formatos de singles, pairs, triples e fours, reúnem associados ao longo do ano em finais de semana de confraternização e competição.
+      </p>
+    </div>
+
+    <div class="comp-card gold-card">
+      <h3 data-pt="Cenário internacional" data-en="International scene">Cenário internacional</h3>
+      <p data-pt="O bowls é regulado mundialmente pela World Bowls, com competições como o Mundial e os Jogos da Commonwealth. O Brasil ainda não tem presença regular na elite internacional, mas mantém intercâmbios amistosos com clubes do Reino Unido, Austrália e África do Sul." data-en="Bowls is regulated worldwide by World Bowls, with competitions including the World Championship and the Commonwealth Games. Brazil does not yet have regular elite-level presence but maintains friendly exchanges with clubs in the UK, Australia and South Africa.">
+        O bowls é regulado mundialmente pela World Bowls, com competições como o Mundial e os Jogos da Commonwealth. O Brasil ainda não tem presença regular na elite internacional, mas mantém intercâmbios amistosos com clubes do Reino Unido, Austrália e África do Sul.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<div class="gallery-section" id="galeria">
+  <div class="gallery-inner">
+    <div class="section-header">
+      <span class="section-tag" data-pt="Visual" data-en="Visual">Visual</span>
+      <h2 class="section-title" data-pt="O esporte em imagens" data-en="The sport in images">O esporte em imagens</h2>
+      <p class="section-subtitle" data-pt="A elegância silenciosa do bowls — gramados impecáveis, bolas que descrevem curvas precisas e a atmosfera única dos greens." data-en="The quiet elegance of bowls — pristine greens, balls describing precise curves, and the unique atmosphere of the lawn.">
+        A elegância silenciosa do bowls — gramados impecáveis, bolas que descrevem curvas precisas e a atmosfera única dos greens.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2fa055"/>
+              <stop offset="100%" stop-color="#1f7a3a"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g1)"/>
+          <rect x="0" y="0" width="400" height="300" fill="url(#stripes)" opacity="0.15"/>
+          <pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="20" stroke="white" stroke-width="0.5"/>
+          </pattern>
+          <ellipse cx="200" cy="150" rx="6" ry="6" fill="white" opacity="0.95"/>
+          <circle cx="170" cy="170" r="14" fill="#1a1a1a"/>
+          <circle cx="166" cy="166" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="225" cy="135" r="14" fill="#1a1a1a"/>
+          <circle cx="221" cy="131" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="190" cy="180" r="14" fill="#4a2b1a"/>
+          <circle cx="186" cy="176" r="3" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="215" cy="170" r="14" fill="#4a2b1a"/>
+          <circle cx="211" cy="166" r="3" fill="rgba(255,255,255,0.3)"/>
+        </svg>
+        <div class="gallery-caption" data-pt="O Jack e as Bowls" data-en="The Jack and the Bowls">O Jack e as Bowls</div>
+      </div>
+
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87ceeb"/>
+              <stop offset="60%" stop-color="#b9e3a3"/>
+              <stop offset="100%" stop-color="#2fa055"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g2)"/>
+          <rect x="0" y="180" width="400" height="120" fill="#1f7a3a" opacity="0.6"/>
+          <rect x="50" y="100" width="40" height="80" fill="#0b3d1f" opacity="0.4"/>
+          <polygon points="40,100 100,100 70,70" fill="#0b3d1f" opacity="0.4"/>
+          <rect x="300" y="110" width="50" height="70" fill="#0b3d1f" opacity="0.4"/>
+          <polygon points="295,110 355,110 325,80" fill="#0b3d1f" opacity="0.4"/>
+          <line x1="0" y1="220" x2="400" y2="220" stroke="white" stroke-width="1" opacity="0.4"/>
+          <line x1="0" y1="240" x2="400" y2="240" stroke="white" stroke-width="1" opacity="0.4"/>
+          <line x1="0" y1="260" x2="400" y2="260" stroke="white" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <div class="gallery-caption" data-pt="O Green Britânico Tradicional" data-en="The Traditional British Green">O Green Britânico Tradicional</div>
+      </div>
+
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g3" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#4caf50"/>
+              <stop offset="100%" stop-color="#0b3d1f"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g3)"/>
+          <path d="M 80 250 Q 200 150 320 80" stroke="#d4a017" stroke-width="3" fill="none" stroke-dasharray="6 4" opacity="0.8"/>
+          <circle cx="80" cy="250" r="18" fill="#1a1a1a"/>
+          <circle cx="75" cy="245" r="4" fill="rgba(255,255,255,0.4)"/>
+          <ellipse cx="320" cy="80" rx="8" ry="8" fill="white"/>
+          <text x="200" y="280" fill="white" font-family="Arial" font-size="11" text-anchor="middle" opacity="0.7" data-pt="A curva da bowl (bias)" data-en="The bowl's curve (bias)">— curva (bias) —</text>
+        </svg>
+        <div class="gallery-caption" data-pt="A Curva Característica" data-en="The Characteristic Curve">A Curva Característica</div>
+      </div>
+
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4a017"/>
+              <stop offset="100%" stop-color="#8a6810"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="#0b3d1f"/>
+          <polygon points="200,60 240,150 200,240 160,150" fill="url(#g4)"/>
+          <circle cx="200" cy="120" r="22" fill="#1a1a1a"/>
+          <text x="200" y="125" fill="#d4a017" font-family="Georgia" font-size="14" text-anchor="middle" font-weight="bold">BB</text>
+          <text x="200" y="190" fill="#d4a017" font-family="Georgia" font-size="11" text-anchor="middle">BOWLS</text>
+          <text x="200" y="205" fill="#d4a017" font-family="Georgia" font-size="11" text-anchor="middle">BRASIL</text>
+          <path d="M 130 80 Q 130 100 150 100" stroke="#d4a017" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <path d="M 270 80 Q 270 100 250 100" stroke="#d4a017" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <div class="gallery-caption" data-pt="Tradição e Honra" data-en="Tradition and Honor">Tradição e Honra</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTATO ===== -->
+<div class="contact-section" id="contato">
+  <div class="contact-inner">
+    <div class="section-header">
+      <span class="section-tag" data-pt="Conecte-se" data-en="Get in Touch">Conecte-se</span>
+      <h2 class="section-title" data-pt="Quer saber mais?" data-en="Want to know more?">Quer saber mais?</h2>
+      <p class="section-subtitle" data-pt="Entre em contato diretamente com um dos clubes ou consulte recursos internacionais sobre o esporte." data-en="Reach out to one of the clubs directly or check international resources about the sport.">
+        Entre em contato diretamente com um dos clubes ou consulte recursos internacionais sobre o esporte.
+      </p>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <h4>São Paulo Athletic Club</h4>
+        <p data-pt="Santo Amaro — São Paulo/SP" data-en="Santo Amaro — São Paulo, SP">Santo Amaro — São Paulo/SP</p>
+        <p><a href="https://www.spac.com.br" target="_blank" rel="noopener">spac.com.br</a></p>
+      </div>
+
+      <div class="contact-card">
+        <h4>Paissandu Athletic Club</h4>
+        <p data-pt="Leblon — Rio de Janeiro/RJ" data-en="Leblon — Rio de Janeiro, RJ">Leblon — Rio de Janeiro/RJ</p>
+        <p><a href="https://www.paissanduatleticoclube.com.br" target="_blank" rel="noopener">paissanduatleticoclube.com.br</a></p>
+      </div>
+
+      <div class="contact-card">
+        <h4>World Bowls</h4>
+        <p data-pt="Federação internacional do esporte" data-en="International federation of the sport">Federação internacional do esporte</p>
+        <p><a href="https://www.worldbowls.com" target="_blank" rel="noopener">worldbowls.com</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="logo">
+    <div class="logo-ball"></div>
+    <span>Bowls Brasil</span>
+  </div>
+  <p data-pt="Celebrando o lawn bowls e sua história no Brasil." data-en="Celebrating lawn bowls and its history in Brazil.">Celebrando o lawn bowls e sua história no Brasil.</p>
+  <p data-pt="© 2026 — Página informativa sobre o esporte." data-en="© 2026 — Informational page about the sport.">© 2026 — Página informativa sobre o esporte.</p>
+  <p class="disclaimer" data-pt="Esta é uma página informativa criada por entusiastas. As informações sobre clubes e contatos podem ter mudado — recomendamos confirmar diretamente com cada instituição." data-en="This is an informational page created by enthusiasts. Information about clubs and contacts may have changed — we recommend confirming directly with each institution.">
+    Esta é uma página informativa criada por entusiastas. As informações sobre clubes e contatos podem ter mudado — recomendamos confirmar diretamente com cada instituição.
+  </p>
+</footer>
+
+<script>
+  // Language toggle
+  const langToggle = document.getElementById('langToggle');
+  let currentLang = 'pt';
+
+  langToggle.addEventListener('click', () => {
+    currentLang = currentLang === 'pt' ? 'en' : 'pt';
+    langToggle.textContent = currentLang === 'pt' ? 'EN' : 'PT';
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+
+    document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+      const newText = el.getAttribute(`data-${currentLang}`);
+      if (newText) {
+        // preserve HTML formatting in text content
+        el.innerHTML = newText;
+      }
+    });
+
+    // Update page title
+    document.title = currentLang === 'pt'
+      ? 'Bowls Brasil — Lawn Bowls no Brasil'
+      : 'Bowls Brazil — Lawn Bowls in Brazil';
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section .section-header, .rule-card, .club-card, .step-card, .comp-card, .gallery-item, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
